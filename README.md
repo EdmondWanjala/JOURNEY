@@ -140,3 +140,32 @@ Common Applications
 • Embedded & Prototyping Projects: Small character modules (e.g., 16x2 LCD screens paired with microcontrollers like Arduino) used to display sensor readings, status codes, or menu interfaces.
 • Automotive & Aviation: Instrument clusters, GPS units, and aircraft cockpit displays.
 • Public & Industrial Signage: Digital clocks, calculators, POS terminals, and outdoor/indoor information boards.
+
+                        WEEK 7
+            Project
+     Parking sensor
+A parking sensor project is an excellent electronics or robotics application that replicates real-world driver-assistance technology. 
+It tracks the distance between a vehicle or object and nearby obstacles, alerting the operator via visual or audio cues to prevent collisions.
+
+  Project Overview
+The project uses a microcontroller (like an Arduino Uno) integrated with a distance sensor and multi-tier alert hardware (LEDs and a buzzer). As an object moves closer to the sensor, the feedback loop triggers faster beeps and changes indicator lights from safe to urgent.
+• Primary Objective: Build a real-time proximity alert system.
+• Core Components:
+	• Microcontroller (e.g., Arduino Uno or ESP8266)
+	• Proximity sensor (Ultrasonic HC-SR04 or Infrared Proximity)
+	• Outputs: Piezo buzzer and LEDs (Red, Yellow, Green)
+	• Optional: 16x2 I2C LCD Display for direct centimeter measurement readouts.
+
+  Key Concepts
+• Time-of-Flight (ToF) Calculations: Ultrasonic sensors compute distance by emitting high-frequency sound waves from a transmitter. These waves travel through the air, bounce off a barrier, and return to a receiver. The microcontroller clocks this duration and determines distance via the speed of sound formula:
+            Distance= Time*Speed of Sound
+• Dynamic Alert Frequency: Rather than a simple on/off threshold, a well-engineered project implements variable delays. The interval between buzzer beeps decreases proportionally as the distance shrinks, converting numeric measurements into intuitive human-centric pacing.
+• Visual Zoning: Output tiers are typically bucketed into safety zones:
+	• Green Zone (> 50 cm): Safe distance; slow beeps or solid green light.
+	• Yellow Zone (20 cm – 50 cm): Caution; accelerated beep frequency.
+	• Red Zone (< 20 cm): Immediate stop; continuous tone and red flashing.
+  Important Notes & Implementation Considerations
+• Ultrasonic Material Limitations: Acoustic pulse sensors rely entirely on sound reflection. Soft or highly textured surfaces (like heavy winter coats, foam, or sponges) absorb sound waves rather than reflecting them, which can result in inaccurate readings or missed detections. Flat surfaces angled away from the sensor will similarly deflect sound pulses away from the receiver.
+• The "Blind Spot" Blindness: Industrial parking sensors employ a cluster of 4 to 6 parallel devices across a bumper to maintain a continuous safety perimeter. A DIY setup using a singular sensor has a narrow cone of view (roughly 15 degrees for an HC-SR04), leaving blind zones on the extreme flanks.
+• Power & Portability: Running the project via a computer's USB port works fine on a workbench, but converting it to a mobile prototype requires a regulated 9V battery harness or power bank setup.
+• Non-Blocking Code Execution: Avoid using standard delay() functions in your software logic. Long, hard-coded delays halt the microprocessor entirely, preventing the sensor from measuring distances while the buzzer is active and lagging the system's real-time safety response.
