@@ -169,3 +169,26 @@ The project uses a microcontroller (like an Arduino Uno) integrated with a dista
 • The "Blind Spot" Blindness: Industrial parking sensors employ a cluster of 4 to 6 parallel devices across a bumper to maintain a continuous safety perimeter. A DIY setup using a singular sensor has a narrow cone of view (roughly 15 degrees for an HC-SR04), leaving blind zones on the extreme flanks.
 • Power & Portability: Running the project via a computer's USB port works fine on a workbench, but converting it to a mobile prototype requires a regulated 9V battery harness or power bank setup.
 • Non-Blocking Code Execution: Avoid using standard delay() functions in your software logic. Long, hard-coded delays halt the microprocessor entirely, preventing the sensor from measuring distances while the buzzer is active and lagging the system's real-time safety response.
+
+                    WEEK 8
+        Project
+    People Counter
+An Ultrasonic People Counter with Interrupts is an embedded system designed to monitor and calculate foot traffic through a passage or doorway. 
+By combining dual ultrasonic sensors with hardware interrupts on a microcontroller (like an Arduino), the system provides a highly responsive, low-latency, and power-efficient solution for bidirectional counting (tracking both entries and exits).
+
+    Key Concepts
+1. Dual-Sensor Logic (Bidirectional Counting)
+To determine direction, the system uses two ultrasonic sensors (Sensor A and Sensor B) placed in sequence along the entrance path (e.g., 30cm apart).
+	• Inbound (Entry): Sensor A is triggered first, followed closely by Sensor B.
+	• Outbound (Exit): Sensor B is triggered first, followed closely by Sensor A.
+2. Ultrasonic Distance Thresholding
+An ultrasonic sensor measures distance by bouncing high-frequency sound waves off an object and timing the echo. In a people counter, a "baseline distance" (the width of the doorway) is mapped out. When a person crosses, the returned distance suddenly drops below this baseline, registering a "break" or presence event.
+3. Hardware Interrupts vs. Polling
+	• Polling (Inefficient): The microcontroller continuously asks the sensor "is someone there?" in a continuous loop. This wastes processor cycles and risks missing a fast-moving person if the code is busy executing something else.
+	• Interrupts (Highly Efficient): The microcontroller goes about its normal tasks (like updating a display or sending data via Wi-Fi). The moment a sensor's pin changes state (reflecting a detected person), it fires a hardware Interrupt Service Routine (ISR). The main program is instantly paused to update the counter, ensuring zero missed counts.
+
+    Important Implementation Information
+• State Machine & Timing Buffers: People do not walk past instantly; they take a fraction of a second to clear both sensors. Your code must use a state machine with a timed debounce or lockout period (e.g., a few hundred milliseconds). Without this, a single person might trigger multiple rapid counts as their shoulders or arms swing past.
+• The "Echo" Delay Constraint: Standard ultrasonic sensors (like the HC-SR04) rely on a brief timing window to receive their echo. True hardware interrupts are generally triggered by the ECHO pin switching logic. However, because ultrasonic reading naturally requires waiting for sound to travel (approx. 343 m/s), developers often use a timer-interrupt or external interrupt pin to capture the precise rise and fall times of the pulse, rather than letting the code stall.
+• Cross-Talk Interference: If two ultrasonic sensors face each other or are placed too close without proper alignment, they can catch each other's acoustic pings, leading to ghost detections. They must face parallel to each other, pointing across the walkway.
+• Anonymity and Limitations: Unlike camera-based counters, ultrasonic counters are 100% private and do not collect personal data. However, their primary downside is side-by-side walking—if two people walk through a wide entrance together shoulder-to-shoulder, the sensor will register them as a single large object and undercount.
