@@ -192,3 +192,23 @@ An ultrasonic sensor measures distance by bouncing high-frequency sound waves of
 • The "Echo" Delay Constraint: Standard ultrasonic sensors (like the HC-SR04) rely on a brief timing window to receive their echo. True hardware interrupts are generally triggered by the ECHO pin switching logic. However, because ultrasonic reading naturally requires waiting for sound to travel (approx. 343 m/s), developers often use a timer-interrupt or external interrupt pin to capture the precise rise and fall times of the pulse, rather than letting the code stall.
 • Cross-Talk Interference: If two ultrasonic sensors face each other or are placed too close without proper alignment, they can catch each other's acoustic pings, leading to ghost detections. They must face parallel to each other, pointing across the walkway.
 • Anonymity and Limitations: Unlike camera-based counters, ultrasonic counters are 100% private and do not collect personal data. However, their primary downside is side-by-side walking—if two people walk through a wide entrance together shoulder-to-shoulder, the sensor will register them as a single large object and undercount.
+
+                WEEK 9
+        Project
+    Configurable alarm clock
+ Overview
+A configurable alarm clock is a hardware device or software application that lets users customize when, how, and under what conditions alerts trigger. 
+Unlike basic mechanical bells with a single fixed setting, modern configurable alarms support multiple schedules, custom tones or media, adjustable volume, snooze intervals, and smart automation.
+
+Key Concepts & Information
+• Timekeeping & Triggering: Digital and software alarms compare current time against stored alarm rules using real-time clocks (RTC), quartz oscillators (often vibrating at 32,768 Hz), or system timers/schedulers (like cron on computers).
+• Customizable Alert Modes: Users can choose between buzzers, chimes, custom audio files, radio stations, sunrise light simulation, or vibration patterns, often with progressive volume ramps.
+• Scheduling & Snooze Logic: Modern configurations include recurring day-of-the-week rules, multiple independent alarms, calendar-linked reminders, and configurable snooze durations.
+• Sensors & Smart Integration: Smart alarm clocks may use motion or ultrasonic sensors to detect sleep stages and trigger within a wake window, while connecting to smart home routines (lighting, thermostats, or appliances).
+• Reliability & Power Backup: Hardware clocks rely on battery backup to keep time during power outages, while native OS/mobile apps handle background execution better than browser tabs that pause when a device sleeps or shuts down.
+
+Applications
+• Personal Wake-Up & Sleep Routines: Tailoring wake times by weekday/weekend, using gradual light or gentle tones, or waking during lighter sleep stages.
+• Time Management & Productivity: Scheduling study blocks, medication reminders, meetings, and daily habits across mobile, desktop, or web apps.
+• Smart Home & Routine Automation: Triggering morning lights, playlists, or connected devices alongside an alarm.
+• System & Institutional Scheduling: Running automated scripts, maintenance tasks, or scheduled bells/announcements on computers and networks.
