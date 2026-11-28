@@ -212,3 +212,30 @@ Applications
 • Time Management & Productivity: Scheduling study blocks, medication reminders, meetings, and daily habits across mobile, desktop, or web apps.
 • Smart Home & Routine Automation: Triggering morning lights, playlists, or connected devices alongside an alarm.
 • System & Institutional Scheduling: Running automated scripts, maintenance tasks, or scheduled bells/announcements on computers and networks.
+
+                    week 10
+        Project
+    Smart room monitor
+Sensor interfacing connects physical sensors to microcontrollers or processors to acquire clean signals, while multisensor fusion combines data from multiple sensors to produce a more accurate, reliable view of a system or environment than any single sensor can provide.
+
+Overview
+• Sensor Interfacing: Bridges hardware and software by conditioning raw sensor signals, converting analog values to digital via an Analog-to-Digital Converter (ADC), and transferring data over communication buses (such as I2C, SPI, UART, or wireless links). Learn more in Electronics For You.
+• Multisensor Fusion: Merges measurements from identical or different sensor types to reduce noise, resolve ambiguity, cover blind spots, and maintain fault tolerance if one sensor degrades. See GeeksforGeeks for a breakdown of fusion types.
+
+Key Concepts and Information
+• Signal Conditioning & Acquisition: Includes amplification, filtering, linearization, isolation, grounding, and shielding to reduce electrical noise before sampling.
+• Fusion Levels:
+	• Data/Low-level fusion: Combines raw or minimally processed sensor readings.
+	• Feature/Intermediate-level fusion: Extracts features (edges, peaks, velocity vectors) first and merges them.
+	• Decision/High-level fusion: Combines independent classifications or decisions from separate sensors.
+• Fusion Relationships:
+	• Complementary: Sensors observe different parts or aspects of a scene to fill gaps.
+	• Competitive: Multiple sensors measure the same quantity to reduce uncertainty and cross-check accuracy.
+	• Cooperative: Output from one sensor helps interpret or refine data from another.
+• Common Algorithms & Trade-offs: Techniques range from Kalman filters and Bayesian estimation to neural networks and fuzzy logic. Key challenges include time synchronization, calibration, computational cost, and power consumption. A detailed overview is available on Studocu.
+
+Applications
+• Precision Agriculture & Irrigation (Relevant locally around Thika and Kiambu): Combining soil moisture, temperature, and weather or satellite/drone data to optimize water delivery and monitor crop stress across farms.
+• Autonomous Vehicles & Robotics: Pairing cameras, radar, lidar, and Inertial Measurement Units (IMUs) for obstacle detection, localization, and navigation in varying weather or lighting.
+• Industrial & Cold-Chain Monitoring: Tracking vibration, temperature, and pressure in factories or agricultural cold storage to detect equipment faults or spoilage early.
+• Healthcare & Environmental Sensing: Combining physiological sensors in wearables or air- and water-quality nodes to improve accuracy and fault resilience.
