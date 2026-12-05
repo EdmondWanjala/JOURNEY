@@ -239,3 +239,24 @@ Applications
 • Autonomous Vehicles & Robotics: Pairing cameras, radar, lidar, and Inertial Measurement Units (IMUs) for obstacle detection, localization, and navigation in varying weather or lighting.
 • Industrial & Cold-Chain Monitoring: Tracking vibration, temperature, and pressure in factories or agricultural cold storage to detect equipment faults or spoilage early.
 • Healthcare & Environmental Sensing: Combining physiological sensors in wearables or air- and water-quality nodes to improve accuracy and fault resilience.
+
+                WEEK 11
+        Project
+    Motor speed controller
+Overview
+A motor speed controller sits between your power source and the motor so speed stays smooth, adjustable, and energy-efficient under changing loads.
+• Typical setup: A power supply (like a 5V–12V battery or adapter), a control signal source (555 timer IC or microcontroller), a switching stage (MOSFET or transistor), a user input (potentiometer or pushbuttons), and a protective flyback/antiparallel diode.
+• How it works: Instead of wasting energy as heat through big resistors, modern controllers rapidly switch power on and off to control the effective power delivered to the motor. You can explore a sample student build in this DC Motor Speed Controller Project Report.
+
+Key Concepts
+• Pulse Width Modulation (PWM): Rapidly switching a digital signal ON and OFF. Changing the duty cycle (the percentage of time the signal stays ON) controls the average voltage and speed without losing much power as heat.
+• Control Brain (555 Timer vs. Microcontroller): A 555 timer wired as an astable multivibrator generates PWM pulses using resistors, capacitors, and a potentiometer. Microcontrollers let you add buttons, sensors, displays, or closed-loop feedback.
+• Power Switching (MOSFETs / Transistors): Control chips cannot supply high motor current directly, so a power MOSFET (such as an IRFZ44N or IRF3205) or transistor acts as a high-speed switch for the motor current.
+• Flyback / Freewheeling Diode: Placed across the motor terminals to safely absorb voltage spikes (back EMF) when the motor switches off, protecting the transistor or MOSFET.
+• Open-Loop vs. Closed-Loop Control: Open-loop sets speed by user input (like turning a knob). Closed-loop uses a sensor (like an encoder or tachometer) to measure actual RPM and automatically correct speed when load changes.
+
+Common Applications
+• Robotics & RC Vehicles: Smoothly controlling wheel motors, thrusters, or hobby actuators.
+• Fans, Blowers & Cooling: Adjusting airflow and noise in electronics enclosures, HVAC ducts, or small appliances.
+• Conveyors & Small Machinery: Matching belt or roller speed to production needs in workshops and light automation.
+• Electric Mobility: Regulating acceleration and cruising speed in e-bikes, scooters, and electric vehicles
